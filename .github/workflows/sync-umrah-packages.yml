@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Accept a big drop in packages'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,6 +32,8 @@ jobs:
           node-version: '22'
 
       - name: Fetch supplier packages and rebuild JSON
+        env:
+          FORCE_SYNC: ${{ inputs.force }}
         run: node scripts/sync-umrah-packages.js
 
       - name: Commit if changed

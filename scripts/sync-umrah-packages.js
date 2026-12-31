@@ -204,7 +204,7 @@ function mapPackage(r, todayIso) {
     return iso >= todayIso;
   });
   if (out.length === 0 && oldUpcoming.length > 0) fail('result is empty but the site currently shows ' + oldUpcoming.length + ' upcoming package(s)');
-  if (oldUpcoming.length >= 6 && out.length < oldUpcoming.length * 0.5) fail('result (' + out.length + ') is less than half of the current ' + oldUpcoming.length + ' upcoming packages — check the feed');
+  if (process.env.FORCE_SYNC !== 'true' && oldUpcoming.length >= 6 && out.length < oldUpcoming.length * 0.5) fail('result (' + out.length + ') is less than half of the current ' + oldUpcoming.length + ' upcoming packages — check the feed');
 
   const text = JSON.stringify(out, null, 2) + '\n';
   const current = fs.existsSync(OUT_FILE) ? fs.readFileSync(OUT_FILE, 'utf8').replace(/\r\n/g, '\n') : '';
