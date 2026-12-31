@@ -61,6 +61,10 @@
   60%, 100% { -webkit-mask-position: -30% 0, 0 0; mask-position: -30% 0, 0 0; }
 }
 
+/* Performance: keep the icons still and turn off the shine layer */
+.hero-mesh::before { animation: none; }
+.hero-mesh::after  { display: none; }
+
 /* ── 2. Route medallion (replaces the old dashed Route Tracer) ──
    Element ids rtOriginLabel / rtDestLabel are kept on purpose:
    search-widget.js already writes the airport codes into them. */
